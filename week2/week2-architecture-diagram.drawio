@@ -1,0 +1,97 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Week2-Architecture" id="week2arch">
+    <mxGraphModel dx="3300" dy="856" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1300" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="internet" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=light-dark(#DAE8FC,#FFFFFF);strokeColor=#6c8ebf;" value="&lt;span style=&quot;color: light-dark(rgb(0, 0, 0), rgb(0, 0, 0));&quot;&gt;Internet&amp;nbsp;&lt;/span&gt;" vertex="1">
+          <mxGeometry height="40" width="200" x="500" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="vcn" parent="1" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;fillColor=none;strokeColor=light-dark(#DAE8FC,#FFFFFF);fontSize=14;fontStyle=1;" value="&lt;u style=&quot;&quot;&gt;&lt;font style=&quot;font-size: 15px; color: light-dark(transparent, rgb(255, 255, 255));&quot;&gt;VCN: Tallawy-week2-vcn (10.0.0.0/16)&lt;/font&gt;&lt;/u&gt;" vertex="1">
+          <mxGeometry height="730" width="1310" x="-70" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="pubsub" parent="1" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;fillColor=light-dark(#D5E8D4,#000000);strokeColor=light-dark(#82B366,#FFFFFF);fontStyle=1;" value="Public Subnet: 10.0.1.0/24" vertex="1">
+          <mxGeometry height="485" width="540" x="-10" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="privsub" parent="1" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;fillColor=light-dark(#ffe6cc, #000000);strokeColor=light-dark(#D79B00,#FFFFFF);fontStyle=1;" value="Private Subnet: 10.0.2.0/24" vertex="1">
+          <mxGeometry height="500" width="570" x="640" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="lb" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Load Balancer&#xa;Tallawy-week2-lb&#xa;Flexible, 10 Mbps&#xa;Public IP: 150.230.240.10" vertex="1">
+          <mxGeometry height="80" width="180" x="80" y="310" as="geometry" />
+        </mxCell>
+        <mxCell id="jumpvm" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" value="Jump VM&#xa;Tallawy-week2-jumpvm&#xa;VM.Standard.A1.Flex&#xa;Public IP (SSH entry point)" vertex="1">
+          <mxGeometry height="80" width="180" x="310" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="igw" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="Internet Gateway&#xa;Tallawy-week2-igw" vertex="1">
+          <mxGeometry height="60" width="160" x="90" y="470" as="geometry" />
+        </mxCell>
+        <mxCell id="pubrt" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=10;dashed=1;" value="Public Route Table&#xa;(Default RT)&#xa;0.0.0.0/0 -&gt; IGW" vertex="1">
+          <mxGeometry height="60" width="160" x="330" y="390" as="geometry" />
+        </mxCell>
+        <mxCell id="privinst" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=light-dark(#FFE6CC,#0000FF);strokeColor=#d79b00;" value="Private Instance&#xa;Tallawy-week2-instance&#xa;VM.Standard.A1.Flex&#xa;Private IP: 10.0.2.156&#xa;App server on :80" vertex="1">
+          <mxGeometry height="90" width="200" x="680" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="mt" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=light-dark(#E1D5E7,#FF0000);strokeColor=#9673a6;" value="Mount Target&#xa;Tallawy-week2-mt&#xa;Private IP: 10.0.2.230" vertex="1">
+          <mxGeometry height="70" width="160" x="960" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="natgw" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="NAT Gateway&#xa;Tallawy-week2-natgw" vertex="1">
+          <mxGeometry height="60" width="160" x="690" y="390" as="geometry" />
+        </mxCell>
+        <mxCell id="privrt" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=10;dashed=1;" value="Private Route Table&#xa;Tallawy-week2-private-rt&#xa;0.0.0.0/0 -&gt; NAT GW" vertex="1">
+          <mxGeometry height="60" width="180" x="880" y="340" as="geometry" />
+        </mxCell>
+        <mxCell id="fss" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=light-dark(#E1D5E7,#FF3333);strokeColor=light-dark(#9673A6,#FF0000);gradientColor=none;" value="File System&#xa;Tallawy-week2-fs&#xa;Export: /tallawy-week2-fs" vertex="1">
+          <mxGeometry height="70" width="160" x="960" y="460" as="geometry" />
+        </mxCell>
+        <mxCell id="pubsl" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#999999;fontSize=9;align=left;" value="Public Security List:&#xa;80 from 0.0.0.0/0&#xa;22 from allowed_ssh_cidr" vertex="1">
+          <mxGeometry height="40" width="200" x="80" y="540" as="geometry" />
+        </mxCell>
+        <mxCell id="privsl" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#999999;fontSize=9;align=left;" value="Private Security List:&#xa;80/22 from public subnet, 22 from private subnet (self), NFS ports 111/2048-2050 from private subnet" vertex="1">
+          <mxGeometry height="50" width="220" x="680" y="460" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="internet" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" target="lb">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="lb" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" target="privinst" value="">
+          <mxGeometry relative="1" x="0.1233" y="-35" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="internet" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" target="jumpvm" value="SSH hop 1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="480" y="40" />
+              <mxPoint x="480" y="130" />
+              <mxPoint x="470" y="130" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="jumpvm" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;" target="privinst" value="SSH hop 2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="privinst" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" target="mt" value="NFS mount">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="1" source="mt" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" target="fss">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" edge="1" parent="1" source="privinst" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;" target="natgw" value="outbound only">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="690.07" y="439.93" />
+              <mxPoint x="170.07" y="439.93" />
+            </Array>
+            <mxPoint x="690" y="399.9966666666666" as="sourcePoint" />
+            <mxPoint x="170.06666666666706" y="479.93" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e9" edge="1" parent="1" source="lb" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" target="igw">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
